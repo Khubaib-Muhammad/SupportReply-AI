@@ -1,0 +1,11 @@
+{
+    "dataset": "Bitext Customer Support",
+    "random_state": 42,
+    "split_method": "GroupShuffleSplit",
+    "grouping_column": "normalized instruction",
+    "original_records": 26872,
+    "train_records": 21546,
+    "validation_records": 2657,
+    "test_records": 2669,
+    "leakage_check": "passed"
+}

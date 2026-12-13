@@ -1,0 +1,24 @@
+{
+    "evaluation": "Masked Language Modeling",
+    "test_examples": 17771,
+    "pretrained_bert": {
+        "loss": 2.027950410186577,
+        "perplexity": 7.59849739074707,
+        "top1_accuracy": 57.81891846266389,
+        "top5_accuracy": 79.01637499296606
+    },
+    "finetuned_bert": {
+        "loss": 0.44173636051955256,
+        "perplexity": 1.5554056200449662,
+        "top1_accuracy": 87.4289572899668,
+        "top5_accuracy": 97.45653030217771,
+        "best_epoch": 3,
+        "best_validation_loss": 0.3538728516237534
+    },
+    "improvement": {
+        "top1_percentage_points": 29.610038827302915,
+        "top5_percentage_points": 18.440155309211647,
+        "loss_reduction_percent": 78.21759554372379,
+        "perplexity_reduction_percent": 79.53008943664267
+    }
+}

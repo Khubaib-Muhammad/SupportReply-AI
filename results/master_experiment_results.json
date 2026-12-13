@@ -1,0 +1,157 @@
+{
+    "project": "SupportReply-AI",
+    "dataset": "Bitext Customer Support LLM Chatbot Training Dataset",
+    "experiments": {
+        "statistical_language_models": {
+            "evaluation_predictions": 296409,
+            "laplace_ngram_perplexity": {
+                "unigram": 233.8678,
+                "bigram": 26.9599,
+                "trigram": 38.4007,
+                "fourgram": 79.5343
+            },
+            "ngram_accuracy": {
+                "bigram": {
+                    "top1": 37.2401,
+                    "top5": 65.7824
+                },
+                "trigram": {
+                    "top1": 57.3657,
+                    "top5": 84.4209
+                },
+                "fourgram": {
+                    "top1": 62.6543,
+                    "top5": 85.8999
+                }
+            },
+            "full_history_chain_rule": {
+                "unique_history_word_combinations": 1356850,
+                "unique_contexts": 1245196,
+                "test_perplexity": "infinity",
+                "zero_probability_predictions": 148378,
+                "nonzero_predictions": 184891
+            },
+            "best_add_k_bigram": {
+                "selected_k": 0.003,
+                "validation_perplexity": 14.3871,
+                "test_perplexity": 14.6196,
+                "unseen_transitions": 2580
+            },
+            "optimized_interpolation": {
+                "weights": {
+                    "unigram": 0.0,
+                    "bigram": 0.690061,
+                    "trigram": 0.309939,
+                    "fourgram": 0.0
+                },
+                "validation_perplexity": 24.4795,
+                "test_perplexity": 25.0771
+            },
+            "equal_interpolation": {
+                "weights": [
+                    0.25,
+                    0.25,
+                    0.25,
+                    0.25
+                ],
+                "test_perplexity": 33.5586
+            },
+            "stupid_backoff": {
+                "alpha": 0.4,
+                "top1_accuracy": 64.1283,
+                "top5_accuracy": 88.9038,
+                "total_predictions": 296409,
+                "perplexity": null,
+                "backoff_distribution": {
+                    "fourgram": 269942,
+                    "trigram": 14436,
+                    "bigram": 9451,
+                    "unigram": 2580
+                }
+            },
+            "data_sparsity": {
+                "10_percent": {
+                    "sentences": 15054,
+                    "unique_bigrams": 22315,
+                    "unseen_transitions": 11970,
+                    "laplace_perplexity": 80.5674
+                },
+                "25_percent": {
+                    "sentences": 37635,
+                    "unique_bigrams": 33068,
+                    "unseen_transitions": 6749,
+                    "laplace_perplexity": 48.1767
+                },
+                "50_percent": {
+                    "sentences": 75271,
+                    "unique_bigrams": 44377,
+                    "unseen_transitions": 4133,
+                    "laplace_perplexity": 34.9691
+                },
+                "100_percent": {
+                    "sentences": 150542,
+                    "unique_bigrams": 57909,
+                    "unseen_transitions": 2580,
+                    "laplace_perplexity": 26.9599
+                }
+            },
+            "methodological_notes": [
+                "Statistical n-gram evaluation used the common predictive vocabulary of 3908 tokens.",
+                "PAD and START were excluded as prediction targets.",
+                "Stupid Backoff scores are not normalized probabilities; standard perplexity is not reported.",
+                "Top-k accuracy uses observed continuations and deterministic tie-breaking.",
+                "The statistical results were reconstructed from previously recorded experiment outputs."
+            ]
+        },
+        "neural_language_models": {
+            "FFNN": {
+                "test_loss": 1.3592,
+                "test_perplexity": 3.8932,
+                "top1_accuracy": 67.18,
+                "top5_accuracy": 89.52,
+                "parameters": 2160966
+            },
+            "RNN": {
+                "test_loss": 1.2752,
+                "test_perplexity": 3.5793,
+                "top1_accuracy": 67.15,
+                "top5_accuracy": 89.57,
+                "parameters": 1604166
+            },
+            "LSTM": {
+                "test_loss": 1.1346,
+                "test_perplexity": 3.1098,
+                "top1_accuracy": 69.56,
+                "top5_accuracy": 91.49,
+                "parameters": 1900614,
+                "best_validation_loss": 1.113,
+                "best_validation_perplexity": 3.0434,
+                "epochs_completed": 10
+            }
+        },
+        "bert_masked_language_modeling": {
+            "evaluation": "Masked Language Modeling",
+            "test_examples": 17771,
+            "pretrained_bert": {
+                "loss": 2.027950410186577,
+                "perplexity": 7.59849739074707,
+                "top1_accuracy": 57.81891846266389,
+                "top5_accuracy": 79.01637499296606
+            },
+            "finetuned_bert": {
+                "loss": 0.44173636051955256,
+                "perplexity": 1.5554056200449662,
+                "top1_accuracy": 87.4289572899668,
+                "top5_accuracy": 97.45653030217771,
+                "best_epoch": 3,
+                "best_validation_loss": 0.3538728516237534
+            },
+            "improvement": {
+                "top1_percentage_points": 29.610038827302915,
+                "top5_percentage_points": 18.440155309211647,
+                "loss_reduction_percent": 78.21759554372379,
+                "perplexity_reduction_percent": 79.53008943664267
+            }
+        }
+    }
+}

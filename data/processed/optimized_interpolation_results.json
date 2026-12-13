@@ -1,0 +1,13 @@
+{
+    "model": "Optimized Linear Interpolation",
+    "weights": {
+        "unigram": 0.0,
+        "bigram": 0.6900611739281521,
+        "trigram": 0.30993882607184803,
+        "fourgram": 0.0
+    },
+    "validation_perplexity": 24.479480792927827,
+    "test_perplexity": 25.07713185768006,
+    "total_predictions": 296409,
+    "vocabulary_size": 3908
+}

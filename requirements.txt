@@ -1,0 +1,16 @@
+numpy
+pandas
+matplotlib
+seaborn
+nltk
+scikit-learn
+torch
+transformers
+datasets
+accelerate
+gradio
+tqdm
+sentencepiece
+jupyter
+ipykernel
+python-dotenv

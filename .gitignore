@@ -1,0 +1,44 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+
+# Raw dataset (download separately)
+data/raw/*
+
+# Processed data: exclude by default
+data/processed/*
+
+# Include essential processed artifacts
+!data/processed/encoded_corpora.pkl
+!data/processed/vocabulary.json
+!data/processed/*.json
+
+# Model files: exclude by default
+models/*
+
+# Include statistical and neural checkpoints
+!models/statistical_models.pkl
+!models/ffnn_best_model.pth
+!models/rnn_best_model.pth
+!models/lstm_best_model.pth
+
+# Include BERT configuration and tokenizer, not its large weights
+!models/bert_support_model/
+models/bert_support_model/*
+!models/bert_support_model/config.json
+!models/bert_support_model/tokenizer_config.json
+!models/bert_support_model/tokenizer.json
+!models/bert_support_model/bert_evaluation_results.json
+
+# Keep results
+!results/
+results/checkpoints/*
+!results/checkpoints/.gitkeep
+
+# Keep project placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep

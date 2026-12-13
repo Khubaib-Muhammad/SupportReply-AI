@@ -1,0 +1,19 @@
+{
+    "evaluation": "common_test_positions_i_ge_3",
+    "vocabulary_size": 3908,
+    "total_predictions": 296409,
+    "models": {
+        "Bigram": {
+            "perplexity_laplace": 26.959880847692638
+        },
+        "Trigram": {
+            "perplexity_laplace": 38.40073316406794
+        },
+        "Fourgram": {
+            "perplexity_laplace": 79.53434029890497
+        },
+        "Unigram": {
+            "perplexity_laplace": 233.86777919502222
+        }
+    }
+}

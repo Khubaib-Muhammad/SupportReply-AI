@@ -1,0 +1,9 @@
+{
+    "model": "Bigram Add-k",
+    "selected_k": 0.003,
+    "selection_method": "Minimum validation perplexity",
+    "validation_perplexity": 14.387142616164487,
+    "test_perplexity": 14.619576865519829,
+    "unseen_transitions": 2580,
+    "total_predictions": 296409
+}

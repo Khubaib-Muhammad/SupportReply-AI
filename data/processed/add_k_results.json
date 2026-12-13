@@ -1,0 +1,26 @@
+{
+    "0.01": {
+        "k": 0.01,
+        "perplexity": 14.78319266380046,
+        "unseen_transitions": 2580,
+        "total_predictions": 296409
+    },
+    "0.1": {
+        "k": 0.1,
+        "perplexity": 16.755843781708602,
+        "unseen_transitions": 2580,
+        "total_predictions": 296409
+    },
+    "0.5": {
+        "k": 0.5,
+        "perplexity": 22.112951188462013,
+        "unseen_transitions": 2580,
+        "total_predictions": 296409
+    },
+    "1.0": {
+        "k": 1.0,
+        "perplexity": 26.959880847692638,
+        "unseen_transitions": 2580,
+        "total_predictions": 296409
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "FFNN": {
+        "test_loss": 1.3592,
+        "test_perplexity": 3.8932,
+        "top1_accuracy": 67.18,
+        "top5_accuracy": 89.52,
+        "parameters": 2160966
+    },
+    "RNN": {
+        "test_loss": 1.2752,
+        "test_perplexity": 3.5793,
+        "top1_accuracy": 67.15,
+        "top5_accuracy": 89.57,
+        "parameters": 1604166
+    },
+    "LSTM": {
+        "test_loss": 1.1346,
+        "test_perplexity": 3.1098,
+        "top1_accuracy": 69.56,
+        "top5_accuracy": 91.49,
+        "parameters": 1900614,
+        "best_validation_loss": 1.113,
+        "best_validation_perplexity": 3.0434,
+        "epochs_completed": 10
+    }
+}

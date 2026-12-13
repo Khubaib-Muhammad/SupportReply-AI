@@ -1,0 +1,9 @@
+{
+    "model": "Stupid Backoff",
+    "alpha": 0.4,
+    "top1_accuracy": 64.1282822046564,
+    "top5_accuracy": 88.90384569969197,
+    "total_predictions": 296409,
+    "score_type": "Non-normalized Stupid Backoff score",
+    "perplexity": null
+}

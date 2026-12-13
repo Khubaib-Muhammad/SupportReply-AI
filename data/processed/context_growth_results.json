@@ -1,0 +1,22 @@
+{
+    "Unigram": {
+        "model": "Unigram",
+        "perplexity": 233.86777919502222,
+        "total_predictions": 296409
+    },
+    "Bigram": {
+        "model": "Bigram",
+        "perplexity": 26.959880847692638,
+        "total_predictions": 296409
+    },
+    "Trigram": {
+        "model": "Trigram",
+        "perplexity": 38.40073316406794,
+        "total_predictions": 296409
+    },
+    "Fourgram": {
+        "model": "Fourgram",
+        "perplexity": 79.53434029890497,
+        "total_predictions": 296409
+    }
+}

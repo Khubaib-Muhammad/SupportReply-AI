@@ -1,0 +1,34 @@
+[
+    {
+        "training_fraction": 0.1,
+        "training_sentences": 15054,
+        "unique_bigrams": 22315,
+        "test_predictions": 296409,
+        "zero_probability_count_before_smoothing": 11970,
+        "laplace_perplexity": 80.5674
+    },
+    {
+        "training_fraction": 0.25,
+        "training_sentences": 37635,
+        "unique_bigrams": 33068,
+        "test_predictions": 296409,
+        "zero_probability_count_before_smoothing": 6749,
+        "laplace_perplexity": 48.1767
+    },
+    {
+        "training_fraction": 0.5,
+        "training_sentences": 75271,
+        "unique_bigrams": 44377,
+        "test_predictions": 296409,
+        "zero_probability_count_before_smoothing": 4133,
+        "laplace_perplexity": 34.9691
+    },
+    {
+        "training_fraction": 1.0,
+        "training_sentences": 150542,
+        "unique_bigrams": 57909,
+        "test_predictions": 296409,
+        "zero_probability_count_before_smoothing": 2580,
+        "laplace_perplexity": 26.9599
+    }
+]

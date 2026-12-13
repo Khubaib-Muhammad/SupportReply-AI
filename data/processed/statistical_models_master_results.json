@@ -1,0 +1,156 @@
+{
+    "corrected_ngram": {
+        "evaluation": "common_test_positions_i_ge_3",
+        "vocabulary_size": 3908,
+        "total_predictions": 296409,
+        "models": {
+            "Bigram": {
+                "perplexity_laplace": 26.959880847692638
+            },
+            "Trigram": {
+                "perplexity_laplace": 38.40073316406794
+            },
+            "Fourgram": {
+                "perplexity_laplace": 79.53434029890497
+            },
+            "Unigram": {
+                "perplexity_laplace": 233.86777919502222
+            }
+        }
+    },
+    "ngram_accuracy": {
+        "evaluation": "common_test_positions_i_ge_3",
+        "vocabulary_size": 3908,
+        "total_predictions": 296409,
+        "models": {
+            "Bigram": {
+                "top1_accuracy": 37.240097297990275,
+                "top5_accuracy": 65.78241551369898,
+                "total_predictions": 296409
+            },
+            "Trigram": {
+                "top1_accuracy": 57.36566703440179,
+                "top5_accuracy": 84.42085091883175,
+                "total_predictions": 296409
+            },
+            "Fourgram": {
+                "top1_accuracy": 62.654305368595416,
+                "top5_accuracy": 85.89988832997648,
+                "total_predictions": 296409
+            }
+        }
+    },
+    "interpolation": {
+        "model": "Optimized Linear Interpolation",
+        "weights": {
+            "unigram": 0.0,
+            "bigram": 0.6900611739281521,
+            "trigram": 0.30993882607184803,
+            "fourgram": 0.0
+        },
+        "validation_perplexity": 24.479480792927827,
+        "test_perplexity": 25.07713185768006,
+        "total_predictions": 296409,
+        "vocabulary_size": 3908
+    },
+    "stupid_backoff": {
+        "model": "Stupid Backoff",
+        "alpha": 0.4,
+        "top1_accuracy": 64.1282822046564,
+        "top5_accuracy": 88.90384569969197,
+        "total_predictions": 296409,
+        "score_type": "Non-normalized Stupid Backoff score",
+        "perplexity": null
+    },
+    "data_sparsity": [
+        {
+            "training_fraction": 0.1,
+            "training_sentences": 15054,
+            "unique_bigrams": 22315,
+            "test_predictions": 296409,
+            "zero_probability_count_before_smoothing": 11970,
+            "laplace_perplexity": 80.5674
+        },
+        {
+            "training_fraction": 0.25,
+            "training_sentences": 37635,
+            "unique_bigrams": 33068,
+            "test_predictions": 296409,
+            "zero_probability_count_before_smoothing": 6749,
+            "laplace_perplexity": 48.1767
+        },
+        {
+            "training_fraction": 0.5,
+            "training_sentences": 75271,
+            "unique_bigrams": 44377,
+            "test_predictions": 296409,
+            "zero_probability_count_before_smoothing": 4133,
+            "laplace_perplexity": 34.9691
+        },
+        {
+            "training_fraction": 1.0,
+            "training_sentences": 150542,
+            "unique_bigrams": 57909,
+            "test_predictions": 296409,
+            "zero_probability_count_before_smoothing": 2580,
+            "laplace_perplexity": 26.9599
+        }
+    ],
+    "context_growth": {
+        "Unigram": {
+            "model": "Unigram",
+            "perplexity": 233.86777919502222,
+            "total_predictions": 296409
+        },
+        "Bigram": {
+            "model": "Bigram",
+            "perplexity": 26.959880847692638,
+            "total_predictions": 296409
+        },
+        "Trigram": {
+            "model": "Trigram",
+            "perplexity": 38.40073316406794,
+            "total_predictions": 296409
+        },
+        "Fourgram": {
+            "model": "Fourgram",
+            "perplexity": 79.53434029890497,
+            "total_predictions": 296409
+        }
+    },
+    "add_k_exploration": {
+        "0.01": {
+            "k": 0.01,
+            "perplexity": 14.78319266380046,
+            "unseen_transitions": 2580,
+            "total_predictions": 296409
+        },
+        "0.1": {
+            "k": 0.1,
+            "perplexity": 16.755843781708602,
+            "unseen_transitions": 2580,
+            "total_predictions": 296409
+        },
+        "0.5": {
+            "k": 0.5,
+            "perplexity": 22.112951188462013,
+            "unseen_transitions": 2580,
+            "total_predictions": 296409
+        },
+        "1.0": {
+            "k": 1.0,
+            "perplexity": 26.959880847692638,
+            "unseen_transitions": 2580,
+            "total_predictions": 296409
+        }
+    },
+    "add_k_final": {
+        "model": "Bigram Add-k",
+        "selected_k": 0.003,
+        "selection_method": "Minimum validation perplexity",
+        "validation_perplexity": 14.387142616164487,
+        "test_perplexity": 14.619576865519829,
+        "unseen_transitions": 2580,
+        "total_predictions": 296409
+    }
+}
