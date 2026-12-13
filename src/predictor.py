@@ -333,7 +333,9 @@ class BERTPredictor:
         start_time = time.perf_counter()
 
         # Add a mask at the end of the input.
-        masked_text = text.strip() + " " + self.mask_token
+        clean_text = text.strip().rstrip(".,!?;:")
+
+        masked_text = clean_text + " " + self.mask_token + " ."
 
         inputs = self.tokenizer(
             masked_text,

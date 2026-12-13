@@ -340,29 +340,27 @@ class ModelLoader:
         print("LSTM loaded successfully.")
 
     # ========================================================
-    # LOAD BERT
+    # LOAD BERT FROM HUGGING FACE
     # ========================================================
 
     def load_bert(self):
 
-        bert_dir = (
-            self.root / "models/bert_support_model"
-        )
+        bert_repo = "khubaib1111/supportreply-bert"
+
+        print("\nLoading BERT from Hugging Face...")
+        print("Repository:", bert_repo)
 
         self.bert_tokenizer = AutoTokenizer.from_pretrained(
-            str(bert_dir),
-            local_files_only=True
+            bert_repo
         )
 
         self.bert = AutoModelForMaskedLM.from_pretrained(
-            str(bert_dir),
-            local_files_only=True
+            bert_repo
         ).to(self.device)
 
         self.bert.eval()
 
         print("\nBERT LOADED")
-
         print("BERT tokenizer loaded successfully.")
         print("BERT model loaded successfully.")
 
