@@ -1,0 +1,68 @@
+{
+    "project": "SupportReply-AI",
+    "benchmark": "optimized_statistical_cpu_inference",
+    "device": "cpu",
+    "initialization_seconds": 16.021046900001238,
+    "memory_mib": {
+        "initial": 16.7734375,
+        "after_imports": 236.72265625,
+        "after_loading": 1073.3828125,
+        "final": 1080.91015625,
+        "maximum_sampled": 1080.91015625
+    },
+    "pipeline_latency_ms": {
+        "samples": [
+            78.60979999531992,
+            75.07949999853736,
+            72.24999999743886,
+            71.76659999822732,
+            69.39020000572782
+        ],
+        "mean": 73.41921999905026,
+        "median": 72.24999999743886,
+        "minimum": 69.39020000572782,
+        "maximum": 78.60979999531992
+    },
+    "individual_model_latency_ms": {
+        "Statistical N-gram": {
+            "mean": 8.894739999959711,
+            "median": 8.805399993434548,
+            "minimum": 7.7891000037197955,
+            "maximum": 9.820599996601231
+        },
+        "FFNN": {
+            "mean": 1.3135600005625747,
+            "median": 1.138100000389386,
+            "minimum": 0.9298000004491769,
+            "maximum": 1.847800005634781
+        },
+        "RNN": {
+            "mean": 1.7626000015297905,
+            "median": 1.450800002203323,
+            "minimum": 1.1264999993727542,
+            "maximum": 2.5320999993709847
+        },
+        "LSTM": {
+            "mean": 2.379079999809619,
+            "median": 2.2361000010278076,
+            "minimum": 1.4924999995855615,
+            "maximum": 3.756899997824803
+        },
+        "BERT": {
+            "mean": 57.98281999886967,
+            "median": 58.201799998641945,
+            "minimum": 55.354099997202866,
+            "maximum": 60.33169999864185
+        }
+    },
+    "baseline_mean_latency_ms": 227.09,
+    "speedup": 3.093059283426569,
+    "latency_reduction_percent": 67.66954951823054,
+    "test_requests": 5,
+    "measurement_notes": [
+        "Same five inputs as the original baseline benchmark.",
+        "No warmup requests, matching the original pipeline benchmark.",
+        "Memory measurements are sampled RSS, not exact peak memory.",
+        "All five models executed for every request."
+    ]
+}
