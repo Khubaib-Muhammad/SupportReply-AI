@@ -1,214 +1,196 @@
 # SupportReply AI
-### Multi-Model Next-Token Prediction and Comparison
 
-SupportReply AI is an educational Natural Language Processing (NLP) project that explores and compares five language-modeling approaches using customer-support text.
+[![Open the Streamlit demo](https://img.shields.io/badge/Streamlit-Live%20demo-FF4B4B?logo=streamlit&logoColor=white)](https://supportreply-ai.streamlit.app/)
+[![Fine-tuned BERT on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Fine--tuned%20BERT-FFD21E)](https://huggingface.co/khubaib1111/supportreply-bert)
+[![PyTorch CPU inference](https://img.shields.io/badge/PyTorch-CPU%20inference-EE4C2C?logo=pytorch&logoColor=white)](app/requirements.txt)
+[![Read the project report](https://img.shields.io/badge/Project%20report-PDF-2563EB)](report/SupportReply-AI-Polished-Report.pdf)
 
-The application provides an interactive interface where users enter customer-support text and receive prediction suggestions from five different models.
+What comes after **“I need help with my order”**? In the live demo, the N-gram model and LSTM suggested **number**, the feedforward network and BERT suggested **details**, and the RNN suggested **and**.
 
-## Project Overview
+SupportReply AI lets you compare five language models on the same customer-support text. It shows ranked suggestions, the score behind each suggestion and the time each model took. Four models predict the next token. BERT fills a masked position, so its evaluation is reported separately.
 
-The project investigates how statistical, recurrent neural, and transformer-based models learn language patterns and generate token predictions.
+**[Try the demo](https://supportreply-ai.streamlit.app/)** · [Run locally](#run-locally) · [Test results](#test-results) · [CPU benchmarks](#cpu-benchmarks) · [Deployment](#deploy-on-streamlit-community-cloud)
 
-**Five approaches are implemented:**
+[![SupportReply AI showing the top suggestion from each model and the inference time for the order example](docs/images/model-comparison.jpg)](https://supportreply-ai.streamlit.app/)
 
-1. Statistical N-gram Language Model
-2. Feedforward Neural Network (FFNN)
-3. Recurrent Neural Network (RNN)
-4. Long Short-Term Memory (LSTM)
-5. Bidirectional Encoder Representations from Transformers (BERT)
+*One request on Streamlit Community Cloud. The times in the screenshot vary with the host, input and model loading state.*
 
-The application displays prediction suggestions, model scores, inference times, and evaluation metrics.
+## Try a prediction
 
-## Models Implemented
+1. Open the [demo](https://supportreply-ai.streamlit.app/) and select **Live Predictions** in the sidebar. Start with the order example or enter up to 300 characters of fictional support text.
+2. Keep the four default models or add **BERT** under **Select Models**. Choose 1–10 suggestions per model and click **Generate Predictions**.
+3. Compare the first choices, inspect the ranked tokens and select **Download Predictions CSV** to save the results.
 
-| Model | Approach | Prediction Task |
-|---|---|---|
-| Statistical N-gram | Statistical language modeling | Next-token prediction |
-| FFNN | Feedforward neural network | Next-token prediction |
-| RNN | Recurrent neural network | Next-token prediction |
-| LSTM | Recurrent neural network with memory cells | Next-token prediction |
-| BERT | Transformer-based masked language modeling | Masked-token prediction |
+Try `i would like to request a` next. In a local test, all four next-token models suggested `refund`. BERT suggested `compensation`. Both fit the sentence, but only an exact match with the recorded target earns top-1 credit.
 
-**Important:** BERT performs masked-token prediction rather than conventional next-token prediction. Its results are therefore not directly equivalent to the other four models.
+<details>
+<summary>View the input form with all five models selected</summary>
 
-## Dataset
+![Live Token Predictions with the order example, five selected models and five suggestions per model](docs/images/live-predictions.jpg)
 
-**Dataset:** Bitext Customer Support LLM Chatbot Training Dataset
+</details>
 
-**Source:** `bitext/Bitext-customer-support-llm-chatbot-training-dataset`
+The dashboard also includes **Model Comparison**, **Dataset Analysis**, **Model Architecture** and **About Project**, where you can download the report.
 
-The dataset contains customer-support examples with fields including:
+## Run locally
 
-- Instruction
-- Response
-- Category
-- Intent
+The Streamlit app runs on CPU using the saved models. The commands below use Windows PowerShell and Python 3.14, matching the clean installation tested with Python 3.14.2.
 
-### Dataset preparation
-
-- Original dataset: 26,872 records.
-- Training, validation, and test split: 80%, 10%, and 10% approximately.
-- Split performed using normalized instruction groups to reduce data leakage.
-- Text normalization and tokenization applied.
-- Vocabulary constructed using training data only.
-- Statistical and neural language models trained using customer-support responses.
-
-The dataset contains synthetic/template-generated examples. Its performance should not be assumed to represent real-world customer-support conversations.
-
-**Dataset licensing:** CDLA-Sharing-1.0. Review the original dataset licence before redistributing dataset contents.
-
-## Experimental Results
-
-### Next-token prediction models
-
-| Model | Top-1 Accuracy | Top-5 Accuracy | Perplexity |
-|---|---:|---:|---:|
-| Statistical N-gram (Stupid Backoff) | 64.13% | 88.90% | N/A |
-| FFNN | 67.18% | 89.52% | 3.8932 |
-| RNN | 67.15% | 89.57% | 3.5793 |
-| LSTM | 69.56% | 91.49% | 3.1098 |
-
-The statistical model uses Stupid Backoff for its prediction suggestions. Its scores are non-normalized ranking scores, so standard perplexity is not reported for this configuration.
-
-A separate Bigram Add-k model with \(k=0.003\) achieved a test perplexity of **14.6196**.
-
-### BERT masked-token prediction
-
-| Metric | Fine-tuned BERT |
-|---|---:|
-| Test examples | 17,771 |
-| Top-1 Accuracy | 87.43% |
-| Top-5 Accuracy | 97.46% |
-| Perplexity | 1.5554 |
-
-BERT was evaluated on a fixed masked-token test set. One eligible token was masked in each selected sentence.
-
-Its results should be interpreted separately from the next-token models because the prediction tasks and evaluation setups differ.
-
-## Technology Stack
-
-- **Language:** Python
-- **Deep Learning:** PyTorch
-- **Transformer Models:** Hugging Face Transformers
-- **Text Processing:** NLTK
-- **Data Processing:** Pandas, NumPy
-- **Machine Learning Utilities:** Scikit-learn
-- **Visualization:** Matplotlib
-- **Interactive Interface:** Gradio
-
-## Project Structure
-
-```text
-SupportReply-AI/
-│
-├── app/
-│   └── app.py
-│
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── models/
-│   ├── bert_support_model/
-│   ├── ffnn_best_model.pth
-│   ├── rnn_best_model.pth
-│   ├── lstm_best_model.pth
-│   └── statistical_models.pkl
-│
-├── notebooks/
-│   ├── 01_dataset_exploration.ipynb
-│   ├── 02_preprocessing.ipynb
-│   ├── 03_statistical_models.ipynb
-│   └── 04_neural_models.ipynb
-│
-├── src/
-│   ├── inference.py
-│   ├── model_loader.py
-│   ├── predictor.py
-│   ├── preprocessing.py
-│   └── dataset_exploration.py
-│
-├── results/
-├── visualizations/
-├── requirements.txt
-└── README.md
-```
-
-## Installation and Setup
-
-### 1. Clone the repository
-
-```bash
+```powershell
 git clone https://github.com/Khubaib-Muhammad/SupportReply-AI.git
-cd SupportReply-AI
+Set-Location SupportReply-AI
+py -3.14 -m venv venv
+.\venv\Scripts\python.exe -m pip install -r app/requirements.txt
+.\venv\Scripts\python.exe -m pip check
+.\venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
 
-### 2. Create a virtual environment
+Open the local URL printed in the terminal, usually [localhost:8501](http://localhost:8501). Run commands from the repository root.
 
-Windows PowerShell:
+- **Included in Git** — the [word vocabulary](data/processed/vocabulary.json), statistical counts and [FFNN, RNN and LSTM checkpoints](models/).
+- **Fetched on first BERT use** — the [fine-tuned model and tokenizer](https://huggingface.co/khubaib1111/supportreply-bert) at revision `c6926e41c5636effd08a9c1462a46ade49a93e36`. The [loader](src/model_loader.py) accesses the public repository without a token. The first download requires internet access.
+
+<details>
+<summary>Run a prediction directly in Python</summary>
+
+From the repository root, run this example with the same environment. Pass model names explicitly to limit inference. Omitting `selected_models` runs all five models, including BERT.
+
+```python
+from src.runtime import configure_cpu_runtime
+
+configure_cpu_runtime()
+
+from src.inference import SupportReplyInference
+
+engine = SupportReplyInference()
+result = engine.predict(
+    "i need help with my order",
+    top_k=5,
+    selected_models=["Statistical N-gram", "LSTM"],
+)
+
+for name, output in result["models"].items():
+    tokens = [item["token"] for item in output["predictions"]]
+    print(name, tokens)
+```
+
+The [inference engine](src/inference.py) loads statistical counts, neural checkpoints and BERT independently on demand. Choosing LSTM loads the three neural checkpoints but runs only LSTM. You can inspect the [tokenizer](src/preprocessing.py) and [model-specific scoring code](src/predictor.py) to see how each suggestion is ranked.
+
+</details>
+
+<details>
+<summary>Use the original Gradio interface or run notebooks</summary>
+
+The [root requirements](requirements.txt) include Gradio, Jupyter and the training and analysis packages. The following commands create a separate development environment next to the repository.
 
 ```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+py -3.14 -m venv ..\SupportReply-AI-dev
+..\SupportReply-AI-dev\Scripts\python.exe -m pip install -r requirements.txt
+..\SupportReply-AI-dev\Scripts\python.exe app/app.py
 ```
 
-### 3. Install dependencies
+For the experiments, start Jupyter with `..\SupportReply-AI-dev\Scripts\python.exe -m jupyter notebook` and open [notebooks](notebooks/). The four notebooks cover dataset exploration, preprocessing, statistical models and neural models. See the [report](report/SupportReply-AI-Polished-Report.pdf) for the BERT fine-tuning protocol.
+
+</details>
+
+## Test results
+
+**Top-1** measures how often the first suggestion matches the target. **Top-5** measures how often the target appears among the first five suggestions. Lower perplexity indicates that a model assigned higher probability to the observed tokens on average.
+
+### Next-token prediction
+
+| Model | Top-1 | Top-5 | Perplexity |
+| --- | ---: | ---: | ---: |
+| Statistical N-gram with Stupid Backoff | 64.13% | 88.90% | — |
+| Feedforward neural network (FFNN) | 67.18% | 89.52% | 3.8932 |
+| Recurrent neural network (RNN) | 67.15% | 89.57% | 3.5793 |
+| **Long short-term memory (LSTM)** | **69.56%** | **91.49%** | **3.1098** |
+
+LSTM had the highest next-token top-1 accuracy, **2.38 percentage points** ahead of FFNN. Stupid Backoff produces unnormalized ranking scores, so standard perplexity does not apply. A separate Add-k bigram experiment achieved **14.6196** test perplexity with `k = 0.003`.
+
+[Experiment results](results/master_experiment_results.json) · [Neural results](results/neural_models_results.json) · [Accuracy chart](visualizations/03_neural_accuracy.png)
+
+### Masked-token prediction
+
+Both BERT checkpoints were evaluated on the same **17,771** examples. Each example masked one alphabetic token represented by a single WordPiece. BERT could use the surrounding sentence, including words after the mask.
+
+| BERT checkpoint | Top-1 | Top-5 | Perplexity on masked targets |
+| --- | ---: | ---: | ---: |
+| Pretrained `bert-base-uncased` | 57.82% | 79.02% | 7.5985 |
+| **Fine-tuned on support text** | **87.43%** | **97.46%** | **1.5554** |
+
+Fine-tuning improved masked-token top-1 accuracy by **29.61 percentage points**. In the demo, BERT fills a mask appended to the user's text before a period. The held-out evaluation uses masks within sentences, so 87.43% does not estimate the accuracy of live completions.
+
+[BERT evaluation](results/bert_evaluation_results.json) · [Before and after fine-tuning](visualizations/05_bert_top1_accuracy.png)
+
+## Dataset and training
+
+The [Bitext Customer Support dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) contains **26,872 records** across **11 categories** and **27 intents**. The models learn from support responses. Customer instructions determine how records are grouped for splitting.
+
+| Training | Validation | Test | Split method |
+| ---: | ---: | ---: | --- |
+| 21,546 | 2,657 | 2,669 | `GroupShuffleSplit` by normalized instruction, seed 42 |
+
+Identical normalized instructions stayed in the same split. Similar response templates can still appear across splits. The dataset card lists CDLA-Sharing-1.0 for the source data.
+
+| Model family | Training and inference choices |
+| --- | --- |
+| Statistical | Count 1–4-grams. For each candidate, use the longest observed context and discount each fallback by 0.4. |
+| FFNN, RNN and LSTM | Use a training-only vocabulary of 3,910 entries shared with the statistical model. Left-pad or trim the input to 20 tokens. Train with 128-dimensional embeddings, 256 hidden units, dropout of 0.2 and AdamW. |
+| BERT | Fine-tune `bert-base-uncased` for three epochs with 15% dynamic masking, a 128-token limit, batch size 32 and learning rate `2e-5`. Left truncation during inference preserves the final mask. |
+
+[Split metadata](data/processed/split_metadata.json) · [Dataset overview](visualizations/13_dataset_overview.png) · [All charts](visualizations/)
+
+## CPU benchmarks
+
+Optimizing N-gram scoring cut mean five-model request time by **67.67%** on the development CPU. Each row below describes a separate Windows experiment.
+
+| Experiment | Observed result | What changed |
+| --- | --- | --- |
+| [Five-model baseline](results/deployment/baseline_cpu_benchmark.json) and [optimized run](results/deployment/optimized_statistical_cpu_benchmark.json) | Mean request time fell from **227.09 to 73.42 ms** (3.09× speedup) | Precomputed repeated work in the statistical predictor. Both runs used the same five prompts with all models loaded and no warm-up requests. |
+| [N-gram predictor](results/deployment/statistical_optimization_results.json) | **262.42 to 13.99 ms** mean (18.76× speedup) | The optimized version matched the baseline in all 168 checks across 56 inputs and three values of k. |
+| [Candidate index removal](results/deployment/statistical_index_memory_results.json) | Estimated **73.06 MiB** saved | A [coverage audit](results/deployment/statistical_memory_audit.json) found every higher-order candidate in the unigram vocabulary. Reusing that vocabulary removed three redundant indexes. |
+| [Thread settings](results/deployment/cpu_thread_benchmark.json) | **64.58 ms** mean at 3 intra-op and 1 inter-op thread | This combination was fastest among five configurations on the test CPU. The [runtime](src/runtime.py) defaults to at most three intra-op threads and one inter-op thread on CPU. |
+| [BERT quantization](results/deployment/bert_quantization_results.json) | INT8 reduced serialized size from **417.83 to 173.19 MiB** but raised mean latency from **52.95 to 91.60 ms** | INT8 agreed with FP32 on the first suggestion for 11 of 20 prompts. The deployed app retains FP32. |
+
+The five-model benchmark excludes initialization and browser rendering. The memory estimate uses sampled resident memory from separate runs.
+
+**Cold starts matter.** In a separate local check with lazy loading, the first five-model request took 6.76 seconds. The next four averaged 75.49 ms. Cloud response times also depend on caching and concurrent use.
+
+<details>
+<summary>Reproduce the reliability checks and benchmarks</summary>
+
+Use a full Git clone. The statistical test reads the original predictor from commit `86d3916`. The benchmark scripts also need `psutil`. These commands write results to [results/deployment](results/deployment/), so review the Git diff afterward.
 
 ```powershell
-pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip install psutil
+.\venv\Scripts\python.exe tests/test_statistical_optimization.py
+.\venv\Scripts\python.exe tests/test_bert_reliability.py
+.\venv\Scripts\python.exe scripts/benchmark_cpu_threads.py
+.\venv\Scripts\python.exe scripts/benchmark_bert_quantization.py
 ```
 
-### 4. Verify model artifacts
+The [BERT reliability check](results/deployment/bert_reliability_results.json) preserved all ten short-input results and recovered the appended mask on all five long inputs. The quantization script is an experiment that uses a deprecated PyTorch API. It is separate from the Streamlit startup path.
 
-The application requires its trained model files.
+</details>
 
-Ensure the following files are available:
+## Deploy on Streamlit Community Cloud
 
-- `models/statistical_models.pkl`
-- `models/ffnn_best_model.pth`
-- `models/rnn_best_model.pth`
-- `models/lstm_best_model.pth`
-- The fine-tuned BERT model and tokenizer in `models/bert_support_model/`
+From [Community Cloud](https://share.streamlit.io/), create an app from the GitHub repository. Use the following settings for this project.
 
-**Note:** The BERT model weights (`model.safetensors`) are approximately 418 MB and are excluded from Git. They must be obtained separately and placed in the expected directory before running the complete application.
+| Setting | Value |
+| --- | --- |
+| Repository | `Khubaib-Muhammad/SupportReply-AI` or your fork |
+| Branch | `main` |
+| Entry point | [app/streamlit_app.py](app/streamlit_app.py) |
+| Python | 3.14 for the tested environment |
+| App dependencies | [app/requirements.txt](app/requirements.txt) |
+| Theme and server settings | [.streamlit/config.toml](.streamlit/config.toml) |
 
-### 5. Run the application
+[Community Cloud checks the entry point directory first](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies). The app uses the CPU build of PyTorch, Transformers, Hugging Face Hub, Streamlit, pandas and NumPy. Streamlit caches the inference engine across reruns. Leaving BERT unselected lets visitors try the other four models before the server downloads the largest checkpoint.
 
-```powershell
-python app/app.py
-```
+After deployment, run the order example with five suggestions per model. The four defaults should return **20 suggestions**. Add BERT and repeat to get **25 suggestions**, then try the CSV export.
 
-Open the local Gradio URL displayed in the terminal, normally:
+## Scope and limitations
 
-```text
-http://127.0.0.1:7860
-```
-
-## Application Features
-
-- Interactive customer-support text input.
-- Predictions from all five approaches.
-- Top-5 prediction suggestions.
-- Model-specific prediction scores.
-- Inference time measurements.
-- Prediction comparison visualizations.
-- Evaluation metrics dashboard.
-- Explanation of differences between next-token and masked-token prediction.
-
-## Limitations
-
-- The dataset is synthetic/template-generated and may not represent the diversity of real customer-support conversations.
-- BERT performs masked-token prediction, unlike the other next-token models.
-- The models predict tokens, not complete, verified customer-support responses.
-- Inference times depend on hardware and runtime conditions.
-- Prediction suggestions require human review and should not be treated as verified customer-support advice.
-
-## Project Status
-
-**Implementation and local application testing completed.**
-
-The project includes dataset exploration, preprocessing, statistical modeling, neural model training, BERT fine-tuning, evaluation, and an interactive Gradio application.
-
-## Disclaimer
-
-SupportReply AI is an educational NLP research prototype developed for academic purposes. Its predictions are experimental suggestions and should not be used as authoritative customer-support advice without human review.
+SupportReply AI is an educational NLP project. It suggests individual tokens and cannot verify order status, company policies or refund eligibility. Template-based training data can produce repeated phrases and placeholders. The dashboard filters some tokens for readability, so its visible rankings can differ from the offline evaluation. Use fictional examples in the public demo and review suggestions before using them in customer communication.
