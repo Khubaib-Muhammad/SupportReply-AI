@@ -29,6 +29,32 @@ class StatisticalPredictor:
 
         self.alpha = configuration.get("stupid_backoff_alpha", 0.4)
 
+        # Precompute constant values for faster inference.
+        self.total_unigrams = sum(self.unigram_counts.values())
+
+        self.excluded_token_ids = {
+            self.pad_idx,
+            self.unk_idx,
+            self.start_idx,
+            self.end_idx
+        }
+
+        self.valid_tokens = {
+            token_id: token
+            for token_id, token in self.idx_to_word.items()
+            if token_id not in self.excluded_token_ids
+            and any(char.isalnum() for char in token)
+        }
+
+        self.unigram_fallback_scores = {
+            token_id: (
+                self.alpha ** 3
+                * count
+                / self.total_unigrams
+            )
+            for token_id, count in self.unigram_counts.items()
+        } if self.total_unigrams else {}
+
         # Build indexes for faster candidate retrieval.
         self.bigram_candidates = {}
         self.trigram_candidates = {}
@@ -90,18 +116,17 @@ class StatisticalPredictor:
 
         for candidate in candidates:
 
-            if candidate in {
-                self.pad_idx,
-                self.unk_idx,
-                self.start_idx,
-                self.end_idx
-            }:
+            if candidate in self.excluded_token_ids:
                 continue
 
-            token = self.idx_to_word.get(candidate, "<UNK>")
+            token = self.valid_tokens.get(candidate)
 
-            if not any(char.isalnum() for char in token):
-                continue
+            if token is None:
+                # Preserve original handling of unmapped IDs.
+                if candidate not in self.idx_to_word:
+                    token = "<UNK>"
+                else:
+                    continue
 
             score = 0.0
 
@@ -156,14 +181,9 @@ class StatisticalPredictor:
 
             # Unigram fallback.
             if score == 0.0:
-                total_unigrams = sum(self.unigram_counts.values())
-
-                if total_unigrams:
-                    score = (
-                        self.alpha ** 3
-                        * self.unigram_counts.get(candidate, 0)
-                        / total_unigrams
-                    )
+                score = self.unigram_fallback_scores.get(
+                    candidate, 0.0
+                )
 
             if score > 0:
                 predictions.append({
