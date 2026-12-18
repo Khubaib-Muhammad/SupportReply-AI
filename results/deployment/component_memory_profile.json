@@ -1,0 +1,71 @@
+{
+    "project": "SupportReply-AI",
+    "benchmark": "component_memory_profile",
+    "device": "cpu",
+    "pytorch_version": "2.15.0+cpu",
+    "measurements": [
+        {
+            "component": "Initial Python process",
+            "rss_mib": 16.016,
+            "incremental_mib": 16.016
+        },
+        {
+            "component": "PyTorch imported",
+            "rss_mib": 204.539,
+            "incremental_mib": 188.523
+        },
+        {
+            "component": "Transformers imported",
+            "rss_mib": 237.441,
+            "incremental_mib": 32.902
+        },
+        {
+            "component": "Project modules imported",
+            "rss_mib": 237.449,
+            "incremental_mib": 0.008
+        },
+        {
+            "component": "Vocabulary loaded",
+            "rss_mib": 238.703,
+            "incremental_mib": 1.254
+        },
+        {
+            "component": "Statistical counts loaded",
+            "rss_mib": 401.277,
+            "incremental_mib": 162.574
+        },
+        {
+            "component": "Statistical indexes initialized",
+            "rss_mib": 474.477,
+            "incremental_mib": 73.2
+        },
+        {
+            "component": "FFNN, RNN, LSTM loaded",
+            "rss_mib": 507.91,
+            "incremental_mib": 33.433
+        },
+        {
+            "component": "Neural predictor initialized",
+            "rss_mib": 507.914,
+            "incremental_mib": 0.004
+        },
+        {
+            "component": "BERT weights and tokenizer loaded",
+            "rss_mib": 1076.926,
+            "incremental_mib": 569.012
+        },
+        {
+            "component": "BERT predictor initialized",
+            "rss_mib": 1076.926,
+            "incremental_mib": -0.0
+        }
+    ],
+    "final_rss_mib": 1076.926,
+    "measurement_notes": [
+        "Components loaded sequentially in one Python process.",
+        "Memory measured using resident set size.",
+        "Garbage collection performed before each checkpoint.",
+        "Incremental RSS is not exact isolated component memory.",
+        "Streamlit server excluded from measurement."
+    ]
+}
