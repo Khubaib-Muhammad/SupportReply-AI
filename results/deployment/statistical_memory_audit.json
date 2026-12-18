@@ -1,0 +1,34 @@
+{
+    "project": "SupportReply-AI",
+    "experiment": "statistical_candidate_coverage",
+    "unigram_token_ids": 3909,
+    "components": {
+        "bigram_counts": {
+            "entries": 57909,
+            "unique_candidate_ids": 3908,
+            "missing_unigram_ids": [],
+            "unigram_coverage_percent": 100.0,
+            "shallow_size_mib": 2.5000991821289062
+        },
+        "trigram_counts": {
+            "entries": 186923,
+            "unique_candidate_ids": 3882,
+            "missing_unigram_ids": [],
+            "unigram_coverage_percent": 100.0,
+            "shallow_size_mib": 10.000099182128906
+        },
+        "fourgram_counts": {
+            "entries": 346953,
+            "unique_candidate_ids": 3861,
+            "missing_unigram_ids": [],
+            "unigram_coverage_percent": 100.0,
+            "shallow_size_mib": 10.000099182128906
+        }
+    },
+    "all_candidates_covered": true,
+    "measurement_notes": [
+        "Dictionary sizes are shallow sizes.",
+        "Referenced Python objects are not included.",
+        "No trained model artifacts were modified."
+    ]
+}
