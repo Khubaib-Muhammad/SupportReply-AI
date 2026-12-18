@@ -42,3 +42,10 @@ results/checkpoints/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !models/.gitkeep
+
+# Local SSH credentials
+/key
+/key.pub
+
+# Local editable report documents
+/report/*.docx
