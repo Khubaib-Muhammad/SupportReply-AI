@@ -1,0 +1,60 @@
+{
+    "project": "SupportReply-AI",
+    "experiment": "lazy_model_loading",
+    "initialization_seconds": 10.206428099998448,
+    "warm_all_model_latency_ms": 98.05790000245906,
+    "measurements": [
+        {
+            "stage": "Initial Python process",
+            "rss_mib": 15.77734375,
+            "loaded_models": []
+        },
+        {
+            "stage": "Engine initialized",
+            "rss_mib": 238.546875,
+            "loaded_models": []
+        },
+        {
+            "stage": "Statistical prediction completed",
+            "rss_mib": 474.7421875,
+            "loaded_models": [
+                "Statistical N-gram"
+            ]
+        },
+        {
+            "stage": "FFNN prediction completed",
+            "rss_mib": 509.1328125,
+            "loaded_models": [
+                "Statistical N-gram",
+                "FFNN",
+                "RNN",
+                "LSTM"
+            ]
+        },
+        {
+            "stage": "BERT prediction completed",
+            "rss_mib": 1084.3359375,
+            "loaded_models": [
+                "Statistical N-gram",
+                "FFNN",
+                "RNN",
+                "LSTM",
+                "BERT"
+            ]
+        },
+        {
+            "stage": "All five predictions completed",
+            "rss_mib": 1086.16015625,
+            "loaded_models": [
+                "Statistical N-gram",
+                "FFNN",
+                "RNN",
+                "LSTM",
+                "BERT"
+            ]
+        }
+    ],
+    "selective_inference_passed": true,
+    "model_reuse_passed": true,
+    "all_models_passed": true
+}
