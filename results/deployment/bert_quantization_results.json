@@ -1,0 +1,441 @@
+{
+    "project": "SupportReply-AI",
+    "experiment": "bert_dynamic_int8_quantization",
+    "pytorch_version": "2.15.0+cpu",
+    "quantization_backend": "onednn",
+    "cpu_threads": 4,
+    "quantized_linear_layers": 73,
+    "excluded_layers": [
+        "cls.predictions.decoder"
+    ],
+    "tied_weights_preserved": true,
+    "conversion_seconds": 3.4065403000058723,
+    "serialized_size_mib": {
+        "fp32": 417.82746410369873,
+        "int8": 173.19494915008545,
+        "reduction_percent": 58.54869197705468
+    },
+    "memory_mib": {
+        "initial": 238.69140625,
+        "fp32_loaded": 815.3359375,
+        "fp32_after_inference": 838.34375,
+        "int8_converted": 690.1953125,
+        "int8_after_inference": 721.4375
+    },
+    "latency_ms": {
+        "fp32": {
+            "mean": 52.94654333362511,
+            "median": 52.05954999837559,
+            "minimum": 49.876000004587695,
+            "maximum": 63.756800002011005,
+            "requests": 60
+        },
+        "int8": {
+            "mean": 91.59473833375766,
+            "median": 89.52244999818504,
+            "minimum": 63.43719999858877,
+            "maximum": 231.51960000541294,
+            "requests": 60
+        },
+        "speedup": 0.5780522363707808
+    },
+    "prediction_agreement": {
+        "top1_agreement_percent": 55.00000000000001,
+        "mean_top5_overlap_percent": 72.0,
+        "comparisons": [
+            {
+                "text": "i need help with my order",
+                "fp32_top5": [
+                    "details",
+                    "number",
+                    "status",
+                    "change",
+                    "information"
+                ],
+                "int8_top5": [
+                    "now",
+                    "today",
+                    "change",
+                    "number",
+                    "details"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "i would like to request a",
+                "fp32_top5": [
+                    "compensation",
+                    "resolution",
+                    "reclamation",
+                    "solution",
+                    "cancellation"
+                ],
+                "int8_top5": [
+                    "compensation",
+                    "resolution",
+                    "cancellation",
+                    "solution",
+                    "transfer"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.8
+            },
+            {
+                "text": "how can i cancel my",
+                "fp32_top5": [
+                    "subscription",
+                    "purchase",
+                    "order",
+                    "account",
+                    "contract"
+                ],
+                "int8_top5": [
+                    "subscription",
+                    "purchase",
+                    "account",
+                    "order",
+                    "contract"
+                ],
+                "top1_match": true,
+                "top5_overlap": 1.0
+            },
+            {
+                "text": "can you tell me the status of",
+                "fp32_top5": [
+                    "it",
+                    "compensation",
+                    "this",
+                    "payment",
+                    "that"
+                ],
+                "int8_top5": [
+                    "it",
+                    "this",
+                    "delivery",
+                    "compensation",
+                    "payment"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.8
+            },
+            {
+                "text": "i have a problem with my",
+                "fp32_top5": [
+                    "payment",
+                    "registration",
+                    "payments",
+                    "email",
+                    "password"
+                ],
+                "int8_top5": [
+                    "registration",
+                    "phone",
+                    "payment",
+                    "account",
+                    "email"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "where is my",
+                "fp32_top5": [
+                    "email",
+                    "account",
+                    "bill",
+                    "password",
+                    "package"
+                ],
+                "int8_top5": [
+                    "name",
+                    "bill",
+                    "dad",
+                    "account",
+                    "email"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "please help me with",
+                "fp32_top5": [
+                    "that",
+                    "this",
+                    "it",
+                    "something",
+                    "so"
+                ],
+                "int8_top5": [
+                    "that",
+                    "this",
+                    "it",
+                    "these",
+                    "those"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "i want to return",
+                "fp32_top5": [
+                    "it",
+                    "that",
+                    "you",
+                    "this",
+                    "one"
+                ],
+                "int8_top5": [
+                    "it",
+                    "you",
+                    "this",
+                    "her",
+                    "them"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "can i get a refund",
+                "fp32_top5": [
+                    "you",
+                    "today",
+                    "now",
+                    "immediately",
+                    "request"
+                ],
+                "int8_top5": [
+                    "now",
+                    "here",
+                    "request",
+                    "there",
+                    "immediately"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "i can't access my account",
+                "fp32_top5": [
+                    "yet",
+                    "easily",
+                    "directly",
+                    "settings",
+                    "key"
+                ],
+                "int8_top5": [
+                    "easily",
+                    "yet",
+                    "directly",
+                    "here",
+                    "now"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "i would like to change my",
+                "fp32_top5": [
+                    "mind",
+                    "address",
+                    "opinion",
+                    "account",
+                    "name"
+                ],
+                "int8_top5": [
+                    "mind",
+                    "address",
+                    "opinion",
+                    "name",
+                    "tune"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.8
+            },
+            {
+                "text": "how much does shipping",
+                "fp32_top5": [
+                    "cost",
+                    "take",
+                    "costs",
+                    "mean",
+                    "require"
+                ],
+                "int8_top5": [
+                    "cost",
+                    "take",
+                    "matter",
+                    "mean",
+                    "require"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.8
+            },
+            {
+                "text": "i have not received my",
+                "fp32_top5": [
+                    "email",
+                    "message",
+                    "communication",
+                    "complaint",
+                    "query"
+                ],
+                "int8_top5": [
+                    "message",
+                    "reply",
+                    "compensation",
+                    "email",
+                    "updates"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.4
+            },
+            {
+                "text": "please update my delivery",
+                "fp32_top5": [
+                    "address",
+                    "details",
+                    "information",
+                    "addresses",
+                    "status"
+                ],
+                "int8_top5": [
+                    "address",
+                    "details",
+                    "status",
+                    "information",
+                    "number"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.8
+            },
+            {
+                "text": "i need to reset my",
+                "fp32_top5": [
+                    "password",
+                    "pin",
+                    "key",
+                    "email",
+                    "account"
+                ],
+                "int8_top5": [
+                    "password",
+                    "pin",
+                    "key",
+                    "account",
+                    "email"
+                ],
+                "top1_match": true,
+                "top5_overlap": 1.0
+            },
+            {
+                "text": "can you provide my tracking",
+                "fp32_top5": [
+                    "number",
+                    "information",
+                    "address",
+                    "details",
+                    "code"
+                ],
+                "int8_top5": [
+                    "address",
+                    "details",
+                    "number",
+                    "information",
+                    "list"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.8
+            },
+            {
+                "text": "i want to cancel my subscription",
+                "fp32_top5": [
+                    "promptly",
+                    "immediately",
+                    "shortly",
+                    "early",
+                    "subscription"
+                ],
+                "int8_top5": [
+                    "now",
+                    "immediately",
+                    "shortly",
+                    "promptly",
+                    "there"
+                ],
+                "top1_match": false,
+                "top5_overlap": 0.6
+            },
+            {
+                "text": "how do i update my payment",
+                "fp32_top5": [
+                    "information",
+                    "details",
+                    "methods",
+                    "options",
+                    "address"
+                ],
+                "int8_top5": [
+                    "address",
+                    "information",
+                    "details",
+                    "options",
+                    "methods"
+                ],
+                "top1_match": false,
+                "top5_overlap": 1.0
+            },
+            {
+                "text": "there is a problem with my invoice",
+                "fp32_top5": [
+                    "number",
+                    "registration",
+                    "download",
+                    "retrieval",
+                    "subscription"
+                ],
+                "int8_top5": [
+                    "number",
+                    "collection",
+                    "subscription",
+                    "search",
+                    "access"
+                ],
+                "top1_match": true,
+                "top5_overlap": 0.4
+            },
+            {
+                "text": "i would like to speak with",
+                "fp32_top5": [
+                    "somebody",
+                    "someone",
+                    "you",
+                    "them",
+                    "her"
+                ],
+                "int8_top5": [
+                    "somebody",
+                    "someone",
+                    "you",
+                    "her",
+                    "them"
+                ],
+                "top1_match": true,
+                "top5_overlap": 1.0
+            }
+        ]
+    },
+    "long_input_success": {
+        "fp32": true,
+        "int8": true
+    },
+    "measurement_notes": [
+        "Twenty unique customer support inputs.",
+        "Five warmup requests per precision.",
+        "Sixty measured requests per precision.",
+        "In-place dynamic quantization.",
+        "Shared output decoder retained in FP32.",
+        "Sequential RSS measurements, not isolated peak memory.",
+        "Prediction agreement is not test-set accuracy."
+    ]
+}
