@@ -1,0 +1,48 @@
+{
+    "project": "SupportReply-AI",
+    "benchmark": "baseline_individual_model_latency",
+    "device": "cpu",
+    "pytorch_version": "2.15.0+cpu",
+    "logical_cpu_count": 4,
+    "pytorch_threads": 4,
+    "interop_threads": 4,
+    "mkldnn_available": true,
+    "quantization_engine": "onednn",
+    "warmup_requests": 1,
+    "test_requests": 5,
+    "top_k": 5,
+    "models": {
+        "Statistical N-gram": {
+            "mean_ms": 177.993,
+            "median_ms": 183.028,
+            "min_ms": 164.622,
+            "max_ms": 187.404
+        },
+        "FFNN": {
+            "mean_ms": 0.883,
+            "median_ms": 0.871,
+            "min_ms": 0.858,
+            "max_ms": 0.915
+        },
+        "RNN": {
+            "mean_ms": 0.994,
+            "median_ms": 0.988,
+            "min_ms": 0.981,
+            "max_ms": 1.008
+        },
+        "LSTM": {
+            "mean_ms": 1.496,
+            "median_ms": 1.496,
+            "min_ms": 1.468,
+            "max_ms": 1.516
+        },
+        "BERT": {
+            "mean_ms": 48.328,
+            "median_ms": 48.067,
+            "min_ms": 47.593,
+            "max_ms": 49.994
+        }
+    },
+    "total_mean_model_latency_ms": 229.694,
+    "primary_bottleneck": "Statistical N-gram"
+}

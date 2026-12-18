@@ -1,0 +1,39 @@
+{
+    "project": "SupportReply-AI",
+    "benchmark": "baseline_cpu_inference",
+    "device": "cpu",
+    "operating_system": "Windows",
+    "python_version": "3.14.2",
+    "streamlit_version": "1.68.0",
+    "models_loaded": 5,
+    "initialization_including_imports_seconds": 13.12,
+    "memory_mib": {
+        "initial": 14.72,
+        "after_imports": 236.75,
+        "after_model_loading": 1072.86,
+        "final": 1080.44,
+        "growth_during_inference": 7.58
+    },
+    "inference_time_ms": {
+        "samples": [
+            237.59,
+            213.75,
+            237.28,
+            214.93,
+            231.90
+        ],
+        "mean": 227.09,
+        "minimum": 213.75,
+        "maximum": 237.59
+    },
+    "successful_requests": 5,
+    "total_requests": 5,
+    "measurement_notes": [
+        "Resident process memory measured using psutil.",
+        "Memory measurements represent sampled RSS, not peak memory.",
+        "Streamlit server was stopped during benchmarking.",
+        "Initialization time includes imports.",
+        "All five models executed for every request.",
+        "Cloud performance has not been evaluated."
+    ]
+}
