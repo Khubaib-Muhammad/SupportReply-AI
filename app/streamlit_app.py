@@ -53,6 +53,10 @@ HF_MODEL_URL = (
 @st.cache_resource(show_spinner=False)
 def load_inference_engine():
 
+    from src.runtime import configure_cpu_runtime
+
+    configure_cpu_runtime()
+
     from src.inference import SupportReplyInference
 
     engine = SupportReplyInference()
@@ -448,7 +452,20 @@ elif page == "🚀 Live Predictions":
     selected_models = st.multiselect(
         "Select Models",
         MODEL_NAMES,
-        default=MODEL_NAMES
+        default=[
+            name for name in MODEL_NAMES
+            if name != "BERT"
+        ],
+        help=(
+            "BERT is available on demand. "
+            "Its first prediction may take longer "
+            "because the model is loaded when selected."
+        )
+    )
+
+    st.caption(
+        "BERT is optional by default to reduce initial "
+        "memory consumption. Select it to compare all five models."
     )
 
     top_k = st.slider(
