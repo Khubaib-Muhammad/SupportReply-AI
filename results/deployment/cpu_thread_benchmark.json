@@ -1,0 +1,286 @@
+{
+    "project": "SupportReply-AI",
+    "experiment": "cpu_thread_optimization",
+    "configurations": [
+        {
+            "threads": 1,
+            "interop_threads": 1,
+            "initialization_seconds": 7.423682900000131,
+            "requests": 30,
+            "pipeline_latency_ms": {
+                "mean": 116.25604666696745,
+                "median": 113.07864999980666,
+                "minimum": 97.11409999727039,
+                "maximum": 142.80049999797484
+            },
+            "model_latency_ms": {
+                "Statistical N-gram": {
+                    "mean": 8.796910000091884,
+                    "median": 8.38965000002645,
+                    "minimum": 7.0647999964421615,
+                    "maximum": 14.438999998674262
+                },
+                "FFNN": {
+                    "mean": 1.0043999999955606,
+                    "median": 0.9411999999429099,
+                    "minimum": 0.8153000017045997,
+                    "maximum": 2.005900001677219
+                },
+                "RNN": {
+                    "mean": 1.2094000000312615,
+                    "median": 1.120900000387337,
+                    "minimum": 0.9857999975793064,
+                    "maximum": 2.0438999999896623
+                },
+                "LSTM": {
+                    "mean": 2.1986200003690706,
+                    "median": 1.941750004334608,
+                    "minimum": 1.7590999996173196,
+                    "maximum": 3.8285999980871566
+                },
+                "BERT": {
+                    "mean": 102.24295000055766,
+                    "median": 99.77880000224104,
+                    "minimum": 85.18290000210982,
+                    "maximum": 121.76889999682317
+                }
+            },
+            "final_rss_mib": 1019.2109375
+        },
+        {
+            "threads": 2,
+            "interop_threads": 1,
+            "initialization_seconds": 6.024802300002193,
+            "requests": 30,
+            "pipeline_latency_ms": {
+                "mean": 76.54821333441457,
+                "median": 75.00995000009425,
+                "minimum": 71.13360000221292,
+                "maximum": 103.07180000381777
+            },
+            "model_latency_ms": {
+                "Statistical N-gram": {
+                    "mean": 8.041126666648779,
+                    "median": 7.89710000026389,
+                    "minimum": 7.418699999107048,
+                    "maximum": 9.417000001121778
+                },
+                "FFNN": {
+                    "mean": 0.8980200002649023,
+                    "median": 0.8685500033607241,
+                    "minimum": 0.7976999986567535,
+                    "maximum": 1.1675000059767626
+                },
+                "RNN": {
+                    "mean": 1.0690866663935594,
+                    "median": 1.0436000011395663,
+                    "minimum": 0.9552000046824105,
+                    "maximum": 1.2757000004057772
+                },
+                "LSTM": {
+                    "mean": 1.6913133338675834,
+                    "median": 1.6486999957123771,
+                    "minimum": 1.53159999899799,
+                    "maximum": 2.0406000039656647
+                },
+                "BERT": {
+                    "mean": 64.17587333417032,
+                    "median": 62.6589999992575,
+                    "minimum": 59.25779999961378,
+                    "maximum": 89.01389999664389
+                }
+            },
+            "final_rss_mib": 1018.6640625
+        },
+        {
+            "threads": 3,
+            "interop_threads": 1,
+            "initialization_seconds": 7.118442899998627,
+            "requests": 30,
+            "pipeline_latency_ms": {
+                "mean": 64.58023666564259,
+                "median": 63.782249999349006,
+                "minimum": 62.18379999336321,
+                "maximum": 73.62049999937881
+            },
+            "model_latency_ms": {
+                "Statistical N-gram": {
+                    "mean": 7.780466666251111,
+                    "median": 7.747950003249571,
+                    "minimum": 7.486299997253809,
+                    "maximum": 8.54589999653399
+                },
+                "FFNN": {
+                    "mean": 0.8922766666122092,
+                    "median": 0.8806499972706661,
+                    "minimum": 0.814300001366064,
+                    "maximum": 1.1607999986154027
+                },
+                "RNN": {
+                    "mean": 1.0676166658716586,
+                    "median": 1.0278499976266176,
+                    "minimum": 1.0008999961428344,
+                    "maximum": 1.4225999984773807
+                },
+                "LSTM": {
+                    "mean": 1.6236066672718152,
+                    "median": 1.5809500000614207,
+                    "minimum": 1.5390000044135377,
+                    "maximum": 1.8854000009014271
+                },
+                "BERT": {
+                    "mean": 52.540886666732455,
+                    "median": 51.75824999969336,
+                    "minimum": 50.273299995751586,
+                    "maximum": 60.348099999828264
+                }
+            },
+            "final_rss_mib": 1019.82421875
+        },
+        {
+            "threads": 4,
+            "interop_threads": 1,
+            "initialization_seconds": 7.713086800002202,
+            "requests": 30,
+            "pipeline_latency_ms": {
+                "mean": 75.33352666602393,
+                "median": 67.82645000203047,
+                "minimum": 62.82610000198474,
+                "maximum": 182.8899000029196
+            },
+            "model_latency_ms": {
+                "Statistical N-gram": {
+                    "mean": 12.292746666207677,
+                    "median": 7.95405000098981,
+                    "minimum": 7.519699996919371,
+                    "maximum": 107.01020000124117
+                },
+                "FFNN": {
+                    "mean": 0.9501733327245651,
+                    "median": 0.8771999964665156,
+                    "minimum": 0.8214999979827553,
+                    "maximum": 2.118999997037463
+                },
+                "RNN": {
+                    "mean": 1.1942566673193749,
+                    "median": 1.052349998644786,
+                    "minimum": 0.9868000051937997,
+                    "maximum": 2.3424999963026494
+                },
+                "LSTM": {
+                    "mean": 1.864920000177032,
+                    "median": 1.653000002988847,
+                    "minimum": 1.4742999992449768,
+                    "maximum": 6.052199998521246
+                },
+                "BERT": {
+                    "mean": 58.32722333385997,
+                    "median": 54.66809999779798,
+                    "minimum": 49.590999995416496,
+                    "maximum": 80.47990000341088
+                }
+            },
+            "final_rss_mib": 1017.03515625
+        },
+        {
+            "threads": 4,
+            "interop_threads": 4,
+            "initialization_seconds": 8.434907800001383,
+            "requests": 30,
+            "pipeline_latency_ms": {
+                "mean": 78.12753666730714,
+                "median": 78.25939999747789,
+                "minimum": 69.6996000042418,
+                "maximum": 87.09400000225287
+            },
+            "model_latency_ms": {
+                "Statistical N-gram": {
+                    "mean": 9.322106667241314,
+                    "median": 8.66275000225869,
+                    "minimum": 7.47580000461312,
+                    "maximum": 19.064100000832696
+                },
+                "FFNN": {
+                    "mean": 1.0869733336827874,
+                    "median": 0.904099997569574,
+                    "minimum": 0.8416999990004115,
+                    "maximum": 5.157100000360515
+                },
+                "RNN": {
+                    "mean": 1.135870000628832,
+                    "median": 1.0840499999176245,
+                    "minimum": 0.9968000013031997,
+                    "maximum": 1.8970000019180588
+                },
+                "LSTM": {
+                    "mean": 1.7087966659649585,
+                    "median": 1.6092999976535793,
+                    "minimum": 1.3609999950858764,
+                    "maximum": 2.7454000010038726
+                },
+                "BERT": {
+                    "mean": 64.1756333328279,
+                    "median": 62.958999995316844,
+                    "minimum": 56.83329999737907,
+                    "maximum": 74.08900000154972
+                }
+            },
+            "final_rss_mib": 1017.15234375
+        }
+    ],
+    "best_configuration": {
+        "threads": 3,
+        "interop_threads": 1,
+        "initialization_seconds": 7.118442899998627,
+        "requests": 30,
+        "pipeline_latency_ms": {
+            "mean": 64.58023666564259,
+            "median": 63.782249999349006,
+            "minimum": 62.18379999336321,
+            "maximum": 73.62049999937881
+        },
+        "model_latency_ms": {
+            "Statistical N-gram": {
+                "mean": 7.780466666251111,
+                "median": 7.747950003249571,
+                "minimum": 7.486299997253809,
+                "maximum": 8.54589999653399
+            },
+            "FFNN": {
+                "mean": 0.8922766666122092,
+                "median": 0.8806499972706661,
+                "minimum": 0.814300001366064,
+                "maximum": 1.1607999986154027
+            },
+            "RNN": {
+                "mean": 1.0676166658716586,
+                "median": 1.0278499976266176,
+                "minimum": 1.0008999961428344,
+                "maximum": 1.4225999984773807
+            },
+            "LSTM": {
+                "mean": 1.6236066672718152,
+                "median": 1.5809500000614207,
+                "minimum": 1.5390000044135377,
+                "maximum": 1.8854000009014271
+            },
+            "BERT": {
+                "mean": 52.540886666732455,
+                "median": 51.75824999969336,
+                "minimum": 50.273299995751586,
+                "maximum": 60.348099999828264
+            }
+        },
+        "final_rss_mib": 1019.82421875
+    },
+    "speedup_over_default": 1.2097747035490793,
+    "measurement_notes": [
+        "Each configuration used a fresh Python process.",
+        "All five models used for every request.",
+        "Five warmup requests per configuration.",
+        "Thirty measured requests per configuration.",
+        "Original FP32 BERT retained.",
+        "RSS sampled after inference.",
+        "Configurations tested sequentially."
+    ]
+}
