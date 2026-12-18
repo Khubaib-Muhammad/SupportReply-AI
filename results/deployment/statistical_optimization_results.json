@@ -12,11 +12,11 @@
     "passed_tests": 168,
     "failed_tests": 0,
     "prediction_equivalence_percent": 100.0,
-    "baseline_mean_ms": 182.90435178542316,
-    "optimized_mean_ms": 8.87318214284148,
-    "baseline_median_ms": 178.90840000109165,
-    "optimized_median_ms": 7.727650001470465,
-    "speedup": 20.61316321935112,
-    "latency_reduction_percent": 95.14873098631837,
+    "baseline_mean_ms": 262.4196577380211,
+    "optimized_mean_ms": 13.9893089279732,
+    "baseline_median_ms": 253.48110000049928,
+    "optimized_median_ms": 12.172549999377225,
+    "speedup": 18.758586223890116,
+    "latency_reduction_percent": 94.66910785245402,
     "failures": []
 }

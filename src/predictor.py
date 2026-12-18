@@ -55,25 +55,11 @@ class StatisticalPredictor:
             for token_id, count in self.unigram_counts.items()
         } if self.total_unigrams else {}
 
-        # Build indexes for faster candidate retrieval.
-        self.bigram_candidates = {}
-        self.trigram_candidates = {}
-        self.fourgram_candidates = {}
-
-        for (context, token_id), count in self.bigram_counts.items():
-            self.bigram_candidates.setdefault(context, []).append(
-                (token_id, count)
-            )
-
-        for (context, token_id), count in self.trigram_counts.items():
-            self.trigram_candidates.setdefault(context, []).append(
-                (token_id, count)
-            )
-
-        for (context, token_id), count in self.fourgram_counts.items():
-            self.fourgram_candidates.setdefault(context, []).append(
-                (token_id, count)
-            )
+        # All higher-order candidates are covered by unigrams.
+        # Avoid maintaining redundant context candidate indexes.
+        self.candidate_ids = frozenset(
+            self.unigram_counts.keys()
+        )
 
         print("Statistical predictor initialized successfully.")
 
@@ -82,35 +68,8 @@ class StatisticalPredictor:
 
         context = tuple(token_ids[-3:])
 
-        candidates = set()
-
-        # Collect candidates from available n-gram contexts.
-        if len(context) >= 3:
-            candidates.update(
-                token_id
-                for token_id, _ in self.fourgram_candidates.get(
-                    context, []
-                )
-            )
-
-        if len(context) >= 2:
-            candidates.update(
-                token_id
-                for token_id, _ in self.trigram_candidates.get(
-                    context[-2:], []
-                )
-            )
-
-        if len(context) >= 1:
-            candidates.update(
-                token_id
-                for token_id, _ in self.bigram_candidates.get(
-                    context[-1], []
-                )
-            )
-
-        # Include unigram candidates as the final fallback.
-        candidates.update(self.unigram_counts.keys())
+        # Reuse the complete unigram candidate vocabulary.
+        candidates = self.candidate_ids
 
         predictions = []
 

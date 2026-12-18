@@ -1,0 +1,27 @@
+{
+    "project": "SupportReply-AI",
+    "experiment": "statistical_index_elimination",
+    "memory_mib": {
+        "initial": 238.3046875,
+        "after_counts": 400.69921875,
+        "after_predictor": 400.8359375,
+        "final": 401.58203125,
+        "original_predictor_growth": 73.2,
+        "optimized_predictor_growth": 0.13671875,
+        "estimated_savings": 73.06328125
+    },
+    "initialization_seconds": 0.008939200000895653,
+    "latency_ms": {
+        "mean": 15.166652000625618,
+        "median": 11.486299998068716,
+        "minimum": 6.6242000029888,
+        "maximum": 99.8401000033482,
+        "requests": 25
+    },
+    "measurement_notes": [
+        "Five warmup requests.",
+        "Twenty-five measured requests.",
+        "Memory measured using sampled process RSS.",
+        "Original predictor growth taken from previous component profile."
+    ]
+}
