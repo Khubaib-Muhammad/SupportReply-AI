@@ -346,16 +346,22 @@ class ModelLoader:
     def load_bert(self):
 
         bert_repo = "khubaib1111/supportreply-bert"
+        bert_revision = "c6926e41c5636effd08a9c1462a46ade49a93e36"
 
         print("\nLoading BERT from Hugging Face...")
         print("Repository:", bert_repo)
+        print("Revision:", bert_revision)
 
         self.bert_tokenizer = AutoTokenizer.from_pretrained(
-            bert_repo
+            bert_repo,
+            revision=bert_revision,
+            token=False
         )
 
         self.bert = AutoModelForMaskedLM.from_pretrained(
-            bert_repo
+            bert_repo,
+            revision=bert_revision,
+            token=False
         ).to(self.device)
 
         self.bert.eval()

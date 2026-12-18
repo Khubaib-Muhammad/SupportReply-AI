@@ -342,6 +342,9 @@ class BERTPredictor:
         self.model = model_loader.bert
         self.tokenizer = model_loader.bert_tokenizer
 
+        # Preserve the appended prediction mask for long inputs.
+        self.tokenizer.truncation_side = "left"
+
         self.model.eval()
 
         self.mask_token = self.tokenizer.mask_token
@@ -389,10 +392,6 @@ class BERTPredictor:
                     probabilities,
                     k=min(top_k * 50, probabilities.shape[-1])
                     )
-        inference_time = (
-            time.perf_counter() - start_time
-        ) * 1000
-
         predictions = []
         seen_tokens = set()
 
@@ -429,6 +428,10 @@ class BERTPredictor:
 
             if len(predictions) >= top_k:
                 break
+
+        inference_time = (
+            time.perf_counter() - start_time
+        ) * 1000
 
         return {
             "model": "BERT",

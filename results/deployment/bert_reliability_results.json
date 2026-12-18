@@ -1,0 +1,96 @@
+{
+    "project": "SupportReply-AI",
+    "baseline_commit": "86741ee",
+    "optimization": "bert_mask_preservation",
+    "short_input_tests": 10,
+    "short_input_passed": 10,
+    "short_input_equivalence_percent": 100.0,
+    "long_input_tests": 5,
+    "original_long_input_passed": 0,
+    "optimized_long_input_passed": 5,
+    "short_results": [
+        {
+            "text": "i need help with my order",
+            "passed": true
+        },
+        {
+            "text": "i would like to request a",
+            "passed": true
+        },
+        {
+            "text": "how can i cancel my",
+            "passed": true
+        },
+        {
+            "text": "can you tell me the status of",
+            "passed": true
+        },
+        {
+            "text": "i have a problem with my",
+            "passed": true
+        },
+        {
+            "text": "where is my",
+            "passed": true
+        },
+        {
+            "text": "please help me with",
+            "passed": true
+        },
+        {
+            "text": "i want to return",
+            "passed": true
+        },
+        {
+            "text": "can i get a refund",
+            "passed": true
+        },
+        {
+            "text": "i can't access my account",
+            "passed": true
+        }
+    ],
+    "long_results": [
+        {
+            "test": 1,
+            "input_characters": 1038,
+            "original_success": false,
+            "optimized_success": true,
+            "original_error": "BERT mask token was not found.",
+            "optimized_error": null
+        },
+        {
+            "test": 2,
+            "input_characters": 2125,
+            "original_success": false,
+            "optimized_success": true,
+            "original_error": "BERT mask token was not found.",
+            "optimized_error": null
+        },
+        {
+            "test": 3,
+            "input_characters": 3719,
+            "original_success": false,
+            "optimized_success": true,
+            "original_error": "BERT mask token was not found.",
+            "optimized_error": null
+        },
+        {
+            "test": 4,
+            "input_characters": 2525,
+            "original_success": false,
+            "optimized_success": true,
+            "original_error": "BERT mask token was not found.",
+            "optimized_error": null
+        },
+        {
+            "test": 5,
+            "input_characters": 6029,
+            "original_success": false,
+            "optimized_success": true,
+            "original_error": "BERT mask token was not found.",
+            "optimized_error": null
+        }
+    ],
+    "verification_passed": true
+}
